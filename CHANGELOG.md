@@ -1,3 +1,18 @@
+# [3.0.0](https://github.com/CoCreateJS/geolocation/compare/v2.0.0...v3.0.0) (2026-12-04)
+
+
+* feat!: use camelCase identity fields ([62b6a35](https://github.com/CoCreateJS/geolocation/commit/62b6a359229c30d58a02f67302ac0e383484f455))
+
+
+### Bug Fixes
+
+* upgrade CoCreate dependencies to v2 ([9e0e81d](https://github.com/CoCreateJS/geolocation/commit/9e0e81dedb7f6e55a5e150eb868e70764f6be665))
+
+
+### BREAKING CHANGES
+
+* Replace organization_id and user_id contracts with organizationId and userId.
+
 # [2.0.0](https://github.com/CoCreateJS/geolocation/compare/v1.0.0...v2.0.0) (2026-11-02)
 
 
