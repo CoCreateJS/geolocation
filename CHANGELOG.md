@@ -1,3 +1,10 @@
+## [3.0.2](https://github.com/CoCreateJS/geolocation/compare/v3.0.1...v3.0.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* update CoCreate dependency ranges ([0b1cf16](https://github.com/CoCreateJS/geolocation/commit/0b1cf16c4ab5dc715b32f2322f4378434d0770f4))
+
 ## [3.0.1](https://github.com/CoCreateJS/geolocation/compare/v3.0.0...v3.0.1) (2026-12-10)
 
 

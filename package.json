@@ -1,6 +1,6 @@
 {
   "name": "@cocreate/geolocation",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "CoCreate actions for the browser Geolocation API.",
   "keywords": [
     "geolocation",
