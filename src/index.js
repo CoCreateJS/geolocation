@@ -1,4 +1,4 @@
-import Actions from "@cocreate/actions";
+import { actions as Actions } from "@cocreate/elements";
 import { getData, setData } from "@cocreate/utils";
 
 const geolocationHandlers = {
