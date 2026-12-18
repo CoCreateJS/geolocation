@@ -1,5 +1,5 @@
 import Actions from "@cocreate/actions";
-import Api from "@cocreate/api";
+import { getData, setData } from "@cocreate/utils";
 
 const geolocationHandlers = {
 	getCurrentPosition,
@@ -14,14 +14,14 @@ const geolocationHandlers = {
  * @environment client
  */
 async function getCurrentPosition(action) {
-	if (action.element) action.options = await Api.getData(action);
+	if (action.element) action.options = await getData({ form: action.element.closest("form"), prefix: "geolocation" });
 
 	navigator.geolocation.getCurrentPosition(
 		(position) => {
 			action.data = {
 				geoLocation: { coords: position.coords }
 			};
-			Api.setData(action);
+			setActionData(action);
 			dispatchEvent(action);
 		},
 		(error) => handleError(error, action),
@@ -36,7 +36,7 @@ async function getCurrentPosition(action) {
  * @environment client
  */
 async function watchPosition(action) {
-	if (action.element) action.options = await Api.getData(action);
+	if (action.element) action.options = await getData({ form: action.element.closest("form"), prefix: "geolocation" });
 
 	const watchId = navigator.geolocation.watchPosition(
 		(position) => {
@@ -48,7 +48,7 @@ async function watchPosition(action) {
 				}
 			};
 
-			Api.setData(action);
+			setActionData(action);
 			dispatchEvent(action);
 		},
 		(error) => handleError(error, action),
@@ -63,7 +63,7 @@ async function watchPosition(action) {
  * @environment client
  */
 async function clearWatch(action) {
-	if (action.element) action.options = await Api.getData(action);
+	if (action.element) action.options = await getData({ form: action.element.closest("form"), prefix: "geolocation" });
 
 	if (action.options.id) {
 		navigator.geolocation.clearWatch(Number(action.options.id));
@@ -76,7 +76,12 @@ function handleError(error, action) {
 	if (!action.data) action.data = { error };
 	else action.data.error = error;
 	console.error(`Geolocation error: ${error.message}`);
-	Api.setData(action);
+	setActionData(action);
+}
+
+function setActionData(action) {
+	const form = action.element?.closest("form");
+	if (form) setData({ form, prefix: "geolocation", data: action.data?.geoLocation || action.data });
 }
 
 function dispatchEvent(action) {

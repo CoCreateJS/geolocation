@@ -6,17 +6,14 @@
 		<title>Geolocation Web API Demo</title>
 	</head>
 	<body>
-		<form id="locationForm">
+		<form id="locationForm" data-prefix="geolocation">
 			<input
-				geolocation="getCurrentPosition"
 				geolocation-key="coords.latitude"
 				placeholder="Latitude" />
 			<input
-				geolocation="getCurrentPosition"
 				geolocation-key="coords.longitude"
 				placeholder="Longitude" />
 			<input
-				geolocation="getCurrentPosition"
 				geolocation-key="coords.accuracy"
 				placeholder="Accuracy (meters)" />
 			<button actions="geoLocation.getCurrentPosition">
@@ -24,44 +21,36 @@
 			</button>
 		</form>
 
-		<form id="trackLocationForm">
+		<form id="trackLocationForm" data-prefix="geolocation">
 			<input
-				geolocation="watchPosition"
 				geolocation-key="id"
 				placeholder="id"
 				input-query="$next"
 				input-attribute="value" />
 			<input
-				geolocation="clearWatch"
 				geolocation-key="id"
 				placeholder="id" />
 			<input
-				geolocation="watchPosition"
 				geolocation-key="coords.latitude"
 				placeholder="Latitude" />
 			<input
-				geolocation="watchPosition"
 				geolocation-key="coords.longitude"
 				placeholder="Longitude" />
 			<input
-				geolocation="watchPosition"
 				geolocation-key="coords.speed"
 				placeholder="Speed (m/s)" />
 			<button actions="geoLocation.watchPosition">Start Tracking</button>
 			<button actions="geoLocation.clearWatch">Stop Tracking</button>
 		</form>
 
-		<form id="errorForm">
+		<form id="errorForm" data-prefix="geolocation">
 			<input
-				geolocation="getCurrentPosition"
 				geolocation-key="coords.latitude"
 				placeholder="Latitude" />
 			<input
-				geolocation="getCurrentPosition"
 				geolocation-key="coords.longitude"
 				placeholder="Longitude" />
 			<input
-				geolocation="getCurrentPosition"
 				geolocation-key="error.message"
 				placeholder="Error Message" />
 			<button actions="geoLocation.getCurrentPosition">
