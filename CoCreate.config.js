@@ -6,7 +6,6 @@ module.exports = {
         {
             array: "files",
             object: {
-                _id: "5f746a4ee012c94d1365fdb9",
                 name: "index.html",
                 path: "/docs/geolocation",
                 pathname: "/docs/geolocation/index.html",
